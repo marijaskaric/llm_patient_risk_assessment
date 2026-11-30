@@ -29,3 +29,5 @@ def assess(patient: Patient):
     if result is None:
         raise HTTPException(status_code=502, detail="Model did not return a valid response")
     return result
+
+# app.add_api_route("/assess", assess, methods=["POST"])

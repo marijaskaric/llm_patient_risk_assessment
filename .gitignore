@@ -225,6 +225,10 @@ __marimo__/
 # Project: local scratch files
 probni_test.py
 
+# Editor and Claude Code local settings
+.vscode/
+.claude/
+
 # Project: generated results and figures
 results/results_*.csv
 results/prompts/

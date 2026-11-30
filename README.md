@@ -35,6 +35,9 @@ llm_patient_risk_assessment/
 │   └── test_app.py        # sends an example patient to the running API
 ├── check_env.py           # checks packages, API keys and data file
 ├── requirements.txt
+├── Dockerfile             # container image for the FastAPI service
+├── requirements-docker.txt # packages installed in the Docker image
+├── .dockerignore          # files left out of the Docker image (.env, data, results...)
 └── RESULTS.md             # results and LLM vs SVM comparison
 ```
 
@@ -256,6 +259,27 @@ python src/test_app.py
 It sends the example patient above and prints the answer.
 
 With Gemini, each request takes about 10 seconds longer than the model's response time, because of the `GEMINI_PAUSE` after every call.
+
+### Running with Docker
+
+The service can also run in a Docker container, without installing Python or packages locally. The `Dockerfile` starts from `python:3.11-slim`, installs the packages from `requirements-docker.txt`, copies `src/` and starts the API on port 8000.
+
+**Build the image** (from the project root):
+```
+docker build -t llm-risk-api .
+```
+
+**Run the container:**
+```
+docker run --rm -p 8000:8000 --env-file .env llm-risk-api
+```
+- `-p 8000:8000` makes the API available at `http://127.0.0.1:8000` (and `/docs`), the same as without Docker.
+- `--env-file .env` passes the API keys to the container. The `.env` file itself is **not** copied into the image (it is listed in `.dockerignore`), so the keys never end up inside the image.
+- `--rm` removes the container when it is stopped (`Ctrl+C`).
+
+`python src/test_app.py` works against the container in the same way.
+
+The image contains only the service: `data/`, `results/`, `.git` and local settings are excluded by `.dockerignore`, so the experiment scripts (`run_all.py`, `evaluate.py`, ...) are meant to be run locally, not in the container.
 
 ---
 
