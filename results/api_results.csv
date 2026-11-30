@@ -1,0 +1,6 @@
+patient_id,true,risk_level,likely_category,risk_factors,recommendation
+P191,Diabetes,MEDIUM,Diabetes,"['diabetes', 'elevated cholesterol', 'overweight', 'low physical activity']",Consult with a healthcare provider to manage diabetes and improve lifestyle habits.
+P174,Healthy,LOW,Healthy,['smoking'],Quit smoking to reduce long-term cardiovascular risks. Maintain your current active lifestyle.
+P039,Heart disease,HIGH,Heart disease,"['elevated blood pressure', 'high cholesterol', 'obesity']",Consult a physician for a comprehensive cardiovascular evaluation and lifestyle changes.
+P126,Healthy,LOW,Healthy,['borderline cholesterol'],Maintain a healthy and active lifestyle with regular check-ups to monitor lipid levels.
+P042,Heart disease,HIGH,Heart disease,"['advanced age', 'high blood pressure', 'high cholesterol', 'obesity', 'smoking', 'diabetes', 'low physical activity']","Consult a cardiologist immediately for a comprehensive cardiovascular evaluation. Lifestyle modifications, including smoking cessation and increased physical activity, are essential."
