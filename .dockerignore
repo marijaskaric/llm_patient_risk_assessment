@@ -1,0 +1,8 @@
+.env
+.git
+.vscode/
+.claude/
+venv/
+__pycache__/
+results/
+data/
